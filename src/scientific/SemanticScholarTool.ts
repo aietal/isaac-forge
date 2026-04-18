@@ -6,8 +6,9 @@ import { AgentFunction } from "../types";
  */
 export const searchSemanticScholar: AgentFunction = {
   name: "searchAcademicPapers",
-  func: async ({ query, limit = 5 }: { query: string; limit?: number }) => {
+  func: async (args: Record<string, any>) => {
     try {
+      const { query, limit = 5 } = args;
       const url = `https://api.semanticscholar.org/graph/v1/paper/search?query=${encodeURIComponent(query)}&fields=title,authors,year,abstract,citationCount&limit=${limit}`;
       const response = await fetch(url);
       

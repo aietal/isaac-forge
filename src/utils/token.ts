@@ -1,4 +1,4 @@
-import { Connection, PublicKey, Keypair } from '@solana/web3.js';
+import { Connection, PublicKey, Keypair, Transaction } from '@solana/web3.js';
 import { getAccount, getAssociatedTokenAddress, createTransferInstruction } from '@solana/spl-token';
 
 const ISAACX_TOKEN_ADDRESS = 'C19Q2Mvr1icQVxQJWpDTVDJjLTzAcXbUt3pBmBsYpump';
@@ -44,7 +44,8 @@ export class IsaacXToken {
 
             // Note: This is a simplified version. In production, we'd need proper
             // transaction building, signing, and confirmation handling
-            const tx = await this.connection.sendTransaction(transferIx, [this.payer]);
+            const transaction = new Transaction().add(transferIx);
+            const tx = await this.connection.sendTransaction(transaction, [this.payer]);
             await this.connection.confirmTransaction(tx);
             
             return true;
