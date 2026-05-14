@@ -7,7 +7,8 @@
   "author": "aietal",
   "scripts": {
     "build": "tsc",
-    "test": "jest"
+    "test": "jest",
+    "verify": "tsx tests/verify_rag.ts"
   },
   "keywords": [
     "ai",
@@ -22,14 +23,16 @@
   ],
   "license": "Apache-2.0",
   "dependencies": {
-    "es-toolkit": "^1.25.1",
-    "openai": "^4.67.3",
+    "@llamaindex/openai": "^0.4.22",
+    "@solana/spl-token": "^0.4.0",
     "@solana/web3.js": "^1.90.0",
-    "@solana/spl-token": "^0.4.0"
+    "es-toolkit": "^1.25.1",
+    "llamaindex": "^0.12.1",
+    "openai": "^4.67.3"
   },
   "devDependencies": {
-    "@types/node": "^16.18.113",
-    "typescript": "^4.9.5",
+    "@types/node": "^16.18.126",
+    "typescript": "^6.0.3",
     "zod": "^3.23.8"
   },
   "repository": {
